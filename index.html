@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOR Cipher - InfoSec Project</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #081426;
+    color: #eaf2ff;
+    line-height: 1.6;
+}
+
+header {
+    background: #101f38;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #168cff;
+}
+
+header h1 {
+    color: #36a5ff;
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    color: #b8c9df;
+}
+
+nav {
+    background: #142944;
+    padding: 12px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 7px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #36a5ff;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 18px;
+}
+
+.hero {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.hero h2 {
+    font-size: 28px;
+    color: #36a5ff;
+}
+
+.card {
+    background: #142944;
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 12px;
+    border: 1px solid #244363;
+}
+
+h2, h3 {
+    color: #36a5ff;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 15px;
+    background: #081426;
+    color: white;
+    border: 1px solid #3989c9;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button {
+    background: #087fe5;
+    color: white;
+    border: none;
+    padding: 12px 19px;
+    margin: 5px 3px;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #005bb5;
+}
+
+.secondary {
+    background: #344d68;
+}
+
+.result {
+    background: #07101e;
+    border: 1px solid #168cff;
+    padding: 14px;
+    border-radius: 7px;
+    min-height: 50px;
+    overflow-wrap: anywhere;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+td, th {
+    border: 1px solid #46617d;
+    padding: 10px;
+}
+
+th {
+    background: #087fe5;
+}
+
+ul {
+    padding-left: 22px;
+}
+
+li {
+    margin: 8px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #101f38;
+    color: #a9bfd8;
+}
+
+.note {
+    color: #ffc66b;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>XOR CIPHER</h1>
+    <p>Information Security Semester Project</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#working">Working</a>
+    <a href="#tool">Encryption</a>
+    <a href="#security">Security</a>
+    <a href="#applications">Applications</a>
+</nav>
+
+<div class="container">
+
+<section class="hero" id="home">
+    <h2>Welcome to XOR Cipher</h2>
+    <p>Explore the world of cryptography through XOR encryption and decryption.</p>
+    <button onclick="document.getElementById('tool').scrollIntoView()">
+        Try Encryption
+    </button>
+</section>
+
+<section class="card" id="about">
+    <h2>1. Introduction to XOR Cipher</h2>
+    <p>
+    XOR stands for Exclusive OR. It is a logical operation
+    that compares two binary bits and produces an output.
+    </p>
+    <p>
+    XOR encryption uses a secret key to transform readable
+    information into an encrypted form. The same key can
+    be used to recover the original information.
+    </p>
+</section>
+
+<section class="card" id="working">
+    <h2>2. How XOR Works</h2>
+    <p>XOR follows these four rules:</p>
+
+    <table>
+        <tr>
+            <th>A</th>
+            <th>B</th>
+            <th>A XOR B</th>
+        </tr>
+        <tr><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>0</td></tr>
+    </table>
+
+    <h3>Important Formula</h3>
+    <p>
+    Encryption: Ciphertext = Plaintext XOR Key
+    </p>
+    <p>
+    Decryption: Plaintext = Ciphertext XOR Key
+    </p>
+    <p>
+    (A XOR B) XOR B = A
+    </p>
+</section>
+
+<section class="card" id="tool">
+    <h2>3. XOR Encryption & Decryption Tool</h2>
+
+    <label>Enter your message or encrypted hexadecimal text:</label>
+    <textarea id="message" placeholder="Enter your message here"></textarea>
+
+    <label>Enter your secret key:</label>
+    <input id="key" type="text" placeholder="Enter secret key">
+
+    <button onclick="encrypt()">Encrypt</button>
+    <button onclick="decrypt()">Decrypt</button>
+    <button class="secondary" onclick="copyResult()">Copy Result</button>
+    <button class="secondary" onclick="clearAll()">Clear</button>
+
+    <h3>Output</h3>
+    <div class="result" id="result">Your result will appear here.</div>
+
+    <p class="note">
+    Note: This is an educational repeating-key XOR demonstration,
+    not secure production encryption.
+    </p>
+</section>
+
+<section class="card" id="security">
+    <h2>4. Limitations and Drawbacks</h2>
+    <ul>
+        <li>Repeating keys can reveal patterns in messages.</li>
+        <li>Short keys provide weak protection.</li>
+        <li>Reusing the same key can expose information.</li>
+        <li>XOR alone does not provide message authentication.</li>
+        <li>It is not suitable as a complete modern encryption system.</li>
+    </ul>
+
+    <h2>5. Attacks on XOR Cipher</h2>
+
+    <h3>Brute Force Attack</h3>
+    <p>
+    An attacker tries possible keys until meaningful
+    information is discovered.
+    </p>
+
+    <h3>Known Plaintext Attack</h3>
+    <p>
+    An attacker knows some original message and its
+    corresponding ciphertext and uses this information
+    to investigate the key.
+    </p>
+
+    <h3>Key Reuse Attack</h3>
+    <p>
+    Reusing a key for different messages can expose
+    relationships between their plaintexts.
+    </p>
+
+    <h3>Frequency Analysis</h3>
+    <p>
+    Repeated patterns and character frequencies can
+    help attackers investigate repeating-key XOR messages.
+    </p>
+
+    <h2>6. Countermeasures</h2>
+    <ul>
+        <li>Never reuse one-time pad keys.</li>
+        <li>Use truly random secret keys where required.</li>
+        <li>Keep secret keys confidential.</li>
+        <li>Use authenticated modern encryption systems for real applications.</li>
+        <li>Protect keys with proper key management.</li>
+    </ul>
+</section>
+
+<section class="card" id="applications">
+    <h2>7. Real-Life Applications</h2>
+    <ul>
+        <li>One-time pad cryptography.</li>
+        <li>Bitwise operations in computer programming.</li>
+        <li>Cryptographic algorithms such as AES use XOR operations.</li>
+        <li>Data transformation and educational cryptography.</li>
+    </ul>
+
+    <h2>8. Conclusion</h2>
+    <p>
+    XOR is an important operation in computer science
+    and cryptography. It is simple and useful for
+    understanding encryption and decryption. However,
+    repeating-key XOR alone is not secure for modern
+    communication.
+    </p>
+</section>
+
+<section class="card">
+    <h2>9. Project Information</h2>
+    <p><b>Project:</b> XOR Cipher</p>
+    <p><b>Subject:</b> Information Security</p>
+    <p><b>Student Name:</b> Mustaqeem Khan</p>
+    <p><b>Department:</b> Data Science</p>
+</section>
+
+</div>
+
+<footer>
+    <p>XOR Cipher | Information Security Project</p>
+    <p>Educational Project</p>
+</footer>
+
+<script>
+
+function encrypt() {
+    let message = document.getElementById("message").value;
+    let key = document.getElementById("key").value;
+
+    if (!message || !key) {
+        alert("Please enter message and secret key.");
+        return;
+    }
+
+    let data = new TextEncoder().encode(message);
+    let secret = new TextEncoder().encode(key);
+    let output = [];
+
+    for (let i = 0; i < data.length; i++) {
+        let value = data[i] ^ secret[i % secret.length];
+        output.push(value.toString(16).padStart(2, "0"));
+    }
+
+    document.getElementById("result").textContent =
+        output.join(" ").toUpperCase();
+}
+
+function decrypt() {
+    let message = document.getElementById("message").value.trim();
+    let key = document.getElementById("key").value;
+
+    if (!message || !key) {
+        alert("Please enter encrypted text and secret key.");
+        return;
+    }
+
+    let parts = message.split(/\s+/);
+
+    if (parts.some(part => !/^[0-9a-fA-F]{2}$/.test(part))) {
+        alert("Invalid hexadecimal ciphertext. Use the encrypted output.");
+        return;
+    }
+
+    let secret = new TextEncoder().encode(key);
+    let output = [];
+
+    for (let i = 0; i < parts.length; i++) {
+        let value = parseInt(parts[i], 16);
+        output.push(value ^ secret[i % secret.length]);
+    }
+
+    try {
+        let result = new TextDecoder("utf-8", {fatal:true}).decode(
+            new Uint8Array(output)
+        );
+
+        document.getElementById("result").textContent = result;
+    } catch (error) {
+        alert("Decryption failed. Check your key and ciphertext.");
+    }
+}
+
+function copyResult() {
+    let result = document.getElementById("result").textContent;
+
+    if (!result || result === "Your result will appear here.") {
+        alert("No result to copy.");
+        return;
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(result)
+        .then(() => alert("Result copied!"))
+        .catch(() => alert("Please copy the result manually."));
+    } else {
+        alert("Please copy the result manually.");
+    }
+}
+
+function clearAll() {
+    document.getElementById("message").value = "";
+    document.getElementById("key").value = "";
+    document.getElementById("result").textContent =
+        "Your result will appear here.";
+}
+
+</script>
+
+</body>
+</html>
+
+    
